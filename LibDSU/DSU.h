@@ -1,6 +1,7 @@
 // Copyright 2026 Igor
 #pragma once
 #include <iostream>
+#include <utility>
 
 class DSU {
   uint64_t* parent_;

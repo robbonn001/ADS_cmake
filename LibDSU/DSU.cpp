@@ -41,7 +41,7 @@ size_t DSU::find(size_t elem) {
   if (elem == 0 || elem > size_) {
     throw std::out_of_range("Elem is out of range!");
   }
-  return find_recursive(elem-1)+1;
+  return find_recursive(elem - 1) + 1;
 }
 
 void DSU::join(size_t left, size_t right) {

@@ -22,7 +22,7 @@ TEST(TestDSU, find) {
 TEST(TestDSU, join) {
   DSU dsu(10);
   dsu.join(2, 3);
-  dsu.join(3, 4);// 2 3 4
+  dsu.join(3, 4);  // 2 3 4
   EXPECT_EQ(dsu.find(2), 2);
   EXPECT_EQ(dsu.find(3), 2);
   EXPECT_EQ(dsu.find(4), 2);
@@ -31,7 +31,7 @@ TEST(TestDSU, join) {
 
   EXPECT_EQ(dsu.find(6), 5);
 
-  dsu.join(6, 3); // 2 3 4 5 6
+  dsu.join(6, 3);  // 2 3 4 5 6
 
   EXPECT_EQ(dsu.find(2), 2);
   EXPECT_EQ(dsu.find(3), 2);
