@@ -1,6 +1,8 @@
 // Copyright 2026 Igor
 #include "DSU.h"
 
+#include <utility>
+
 size_t DSU::find_recursive(size_t index) noexcept {
   if (index == parent_[index]) {
     return index;
