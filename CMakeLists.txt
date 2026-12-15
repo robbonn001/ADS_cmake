@@ -14,11 +14,13 @@ include(cmake/function.cmake)         # подхватываем функции,
 								      # и для создания исполняемого проекта в отдельные функции
 
 add_subdirectory(LibStackOnMass)
-add_subdirectory(LibVector)    # подключаем дополнительный CMakeLists.txt из подкаталога с именем LibVector
+add_subdirectory(LibVector)
+add_subdirectory(LibMultiStack)
+add_subdirectory(LibQueue)
 
-add_subdirectory(Algorithms)    # подключаем дополнительный CMakeLists.txt из подкаталога с именем Algorithms
+add_subdirectory(Algorithms)
 
-add_subdirectory(DS_APP)                # подключаем дополнительный CMakeLists.txt из подкаталога с именем main
+add_subdirectory(DS_APP)                # подключаем дополнительный CMakeLists.txt из подкаталога с именем DS_APP
 
 option(BTEST "build test?" ON)        # указываем подключаем ли google-тесты (ON или YES) или нет (OFF или NO)
 
