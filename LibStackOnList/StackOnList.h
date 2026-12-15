@@ -23,7 +23,7 @@ class StackOnList {
   }
   T& top() {
     if (isEmpty()) throw std::logic_error("Stack is empty!");
-    return *data_.begin();
+    return data_.front()->data_;
   }
   bool isEmpty() const noexcept { return data_.isEmpty(); }
   bool isFull() const noexcept { return size_ == data_.size(); }

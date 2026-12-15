@@ -26,6 +26,11 @@ class List {
   T pop_back();
   T erase(size_t index);
 
+  Node<T>* front() noexcept { return head_; }
+  const Node<T>* front() const noexcept { return head_; }
+  Node<T>* back() noexcept { return tail_; }
+  const Node<T>* back() const noexcept { return tail_; }
+
   bool isEmpty() const noexcept { return size_ == 0; }
   Node<T>* find(const T& val) const noexcept;
   size_t size() const noexcept { return size_; }
@@ -50,12 +55,10 @@ class List {
       return temp;
     }
     NodeType* get_node() noexcept { return current_; }
-    bool operator!=(const Iterator<ValueType, NodeType>& other)
-    const noexcept {
+    bool operator!=(const Iterator<ValueType, NodeType>& other) const noexcept {
       return current_ != other.current_;
     }
-    bool operator==(const Iterator<ValueType, NodeType>& other)
-    const noexcept {
+    bool operator==(const Iterator<ValueType, NodeType>& other) const noexcept {
       return current_ == other.current_;
     }
   };

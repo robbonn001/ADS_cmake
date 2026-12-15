@@ -26,6 +26,11 @@ class DList {
   T pop_back();
   T erase(size_t index);
 
+  DNode<T>* front() noexcept { return head_; }
+  const DNode<T>* front() const noexcept { return head_; }
+  DNode<T>* back() noexcept { return tail_; }
+  const DNode<T>* back() const noexcept { return tail_; }
+
   bool isEmpty() const noexcept { return size_ == 0; }
   DNode<T>* find(const T& val) const noexcept;
   size_t size() const noexcept { return size_; }
