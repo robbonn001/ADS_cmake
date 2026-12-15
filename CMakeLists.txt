@@ -17,6 +17,7 @@ add_subdirectory(LibStackOnMass)
 add_subdirectory(LibVector)
 add_subdirectory(LibMultiStack)
 add_subdirectory(LibQueue)
+add_subdirectory(LibDSU)
 
 add_subdirectory(Algorithms)
 
