@@ -33,23 +33,23 @@ class DList {
   template <typename ValueType, typename DNodeType, typename Type>
   class Iterator {
     DNodeType* current_;
-    DList<Type>* dlist_;
+    const DList<Type>* dlist_;
 
    public:
-    Iterator(const DNodeType* DNode, DList<Type>* dlist)
+    Iterator(DNodeType* DNode, const DList<Type>* dlist)
         : current_(DNode), dlist_(dlist) {}
     ValueType& operator*() { return current_->data_; }
     ValueType* operator->() { return &(current_->data_); }
-    Iterator<ValueType, DNodeType>& operator++() noexcept {
+    Iterator<ValueType, DNodeType, Type>& operator++() noexcept {
       current_ = current_->next_;
       return *this;
     }
-    Iterator<ValueType, DNodeType> operator++(int) noexcept {
-      Iterator<ValueType, DNodeType> temp = *this;
+    Iterator<ValueType, DNodeType, Type> operator++(int) noexcept {
+      Iterator<ValueType, DNodeType, Type> temp = *this;
       ++(*this);
       return temp;
     }
-    Iterator<ValueType, DNodeType>& operator--() noexcept {
+    Iterator<ValueType, DNodeType, Type>& operator--() noexcept {
       if (current_ == nullptr) {
         current_ = dlist_->tail_;
       } else {
@@ -57,26 +57,26 @@ class DList {
       }
       return *this;
     }
-    Iterator<ValueType, DNodeType> operator--(int) noexcept {
-      Iterator<ValueType, DNodeType> temp = *this;
+    Iterator<ValueType, DNodeType, Type> operator--(int) noexcept {
+      Iterator<ValueType, DNodeType, Type> temp = *this;
       --(*this);
       return temp;
     }
-    Iterator<ValueType, DNodeType> operator-(size_t step) noexcept {
-      Iterator<ValueType, DNodeType> temp = *this;
+    Iterator<ValueType, DNodeType, Type> operator-(size_t step) noexcept {
+      Iterator<ValueType, DNodeType, Type> temp = *this;
       return temp -= step;
     }
-    Iterator<ValueType, DNodeType>& operator-=(size_t step) {
+    Iterator<ValueType, DNodeType, Type>& operator-=(size_t step) {
       for (size_t i = step; i > 0; --i) {
         current_ = current_->prev_;
       }
       return *this;
     }
-    Iterator<ValueType, DNodeType> operator+(size_t step) noexcept {
-      Iterator<ValueType, DNodeType> temp = *this;
+    Iterator<ValueType, DNodeType, Type> operator+(size_t step) noexcept {
+      Iterator<ValueType, DNodeType, Type> temp = *this;
       return temp += step;
     }
-    Iterator<ValueType, DNodeType>& operator+=(size_t step) {
+    Iterator<ValueType, DNodeType, Type>& operator+=(size_t step) {
       for (size_t i = 0; i < step; ++i) {
         current_ = current_->next_;
       }
@@ -84,11 +84,11 @@ class DList {
     }
     DNodeType* get_DNode() noexcept { return current_; }
     bool operator!=(
-        const Iterator<ValueType, DNodeType>& other) const noexcept {
+        const Iterator<ValueType, DNodeType, Type>& other) const noexcept {
       return current_ != other.current_;
     }
     bool operator==(
-        const Iterator<ValueType, DNodeType>& other) const noexcept {
+        const Iterator<ValueType, DNodeType, Type>& other) const noexcept {
       return current_ == other.current_;
     }
   };
@@ -101,12 +101,8 @@ class DList {
 
   const_iterator begin() const noexcept { return const_iterator(head_, this); }
   const_iterator end() const noexcept { return const_iterator(nullptr, this); }
-  const_iterator cbegin() const noexcept {
-    return const_iterator(head_, this);
-  }
-  const_iterator cend() const noexcept {
-    return const_iterator(nullptr, this);
-  }
+  const_iterator cbegin() const noexcept { return const_iterator(head_, this); }
+  const_iterator cend() const noexcept { return const_iterator(nullptr, this); }
 
   DList<T>& operator=(const DList<T>& other);
   DList<T>& operator=(DList<T>&& other);

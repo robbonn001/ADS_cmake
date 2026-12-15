@@ -111,7 +111,7 @@ TEST(DIteratorTest, SingleElement) {
   auto it = list.begin();
   EXPECT_NE(it, list.end());
   EXPECT_EQ(*it, 42);
-  ++it;
+  it++;
   EXPECT_EQ(it, list.end());
 }
 
@@ -137,6 +137,19 @@ TEST(DIteratorTest, PrefixIncrement) {
 
   auto it = list.begin();
   auto& ref = ++it;  // Должен возвращать ссылку на себя
+
+  EXPECT_EQ(&ref, &it);
+  EXPECT_EQ(*it, 2);
+}
+
+// Тест префиксного декремента
+TEST(DIteratorTest, PrefixDecrement) {
+  DList<int> list;
+  list.push_back(1);
+  list.push_back(2);
+
+  auto it = list.end();
+  auto& ref = --it;  // Должен возвращать ссылку на себя
 
   EXPECT_EQ(&ref, &it);
   EXPECT_EQ(*it, 2);
@@ -198,7 +211,7 @@ TEST(DListTest, IteratorBackward) {
   auto it = list.end();
   --it;
   EXPECT_EQ(*it, 3);
-  --it;
+  it--;
   EXPECT_EQ(*it, 2);
   --it;
   EXPECT_EQ(*it, 1);
