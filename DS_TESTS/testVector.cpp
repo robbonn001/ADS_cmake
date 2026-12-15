@@ -3,7 +3,7 @@
 #include <string>
 #include <utility>
 
-#include "../LibVector/Vector.h"
+#include "Vector.h"
 #include "gtest/gtest.h"
 
 TEST(VectorTest, DefaultConstructor) {

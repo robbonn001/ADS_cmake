@@ -5,7 +5,7 @@
 #include <string>
 #include <utility>
 
-#include "../LibMultiStack/MultiStack.h"
+#include "MultiStack.h"
 
 // Тест начального состояния
 TEST(MultiStackTest, InitialState) {

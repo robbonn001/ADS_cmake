@@ -18,6 +18,8 @@ add_subdirectory(LibVector)
 add_subdirectory(LibMultiStack)
 add_subdirectory(LibQueue)
 add_subdirectory(LibDSU)
+add_subdirectory(LibList)
+add_subdirectory(LibDList)
 
 add_subdirectory(Algorithms)
 

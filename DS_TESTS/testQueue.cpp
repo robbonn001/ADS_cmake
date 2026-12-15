@@ -5,7 +5,7 @@
 #include <string>
 #include <utility>
 
-#include "../LibQueue/Queue.h"
+#include "Queue.h"
 
 // Тест начального состояния
 TEST(QueueTest, InitialState) {

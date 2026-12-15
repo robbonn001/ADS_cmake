@@ -5,7 +5,7 @@
 #include <string>
 #include <utility>
 
-#include "../LibDSU/DSU.h"
+#include "DSU.h"
 
 TEST(TestDSU, Constructor) {
   DSU dsu(10);
