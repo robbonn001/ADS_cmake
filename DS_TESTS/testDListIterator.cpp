@@ -188,3 +188,49 @@ TEST(DIteratorTest, StringDList) {
   }
   EXPECT_EQ(result, "hello world ");
 }
+
+TEST(DListTest, IteratorBackward) {
+  DList<int> list;
+  list.push_back(1);
+  list.push_back(2);
+  list.push_back(3);
+
+  auto it = list.end();
+  --it;
+  EXPECT_EQ(*it, 3);
+  --it;
+  EXPECT_EQ(*it, 2);
+  --it;
+  EXPECT_EQ(*it, 1);
+}
+
+TEST(DListTest, IteratorPlusMinus) {
+  DList<int> list;
+  list.push_back(1);
+  list.push_back(2);
+  list.push_back(3);
+  list.push_back(4);
+  list.push_back(5);
+
+  auto it = list.begin();
+  it = it + 2;
+  EXPECT_EQ(*it, 3);
+
+  it = it - 1;
+  EXPECT_EQ(*it, 2);
+}
+
+TEST(DListTest, IteratorPlusMinusAssign) {
+  DList<int> list;
+  list.push_back(1);
+  list.push_back(2);
+  list.push_back(3);
+  list.push_back(4);
+
+  auto it = list.begin();
+  it += 2;
+  EXPECT_EQ(*it, 3);
+
+  it -= 1;
+  EXPECT_EQ(*it, 2);
+}

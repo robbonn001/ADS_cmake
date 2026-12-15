@@ -1,6 +1,7 @@
 // Copyright 2026 Igor
 #pragma once
 #include <stdexcept>
+#include <utility>
 
 #include "DNode.h"
 
@@ -29,12 +30,14 @@ class DList {
   DNode<T>* find(const T& val) const noexcept;
   size_t size() const noexcept { return size_; }
 
-  template <typename ValueType, typename DNodeType>
+  template <typename ValueType, typename DNodeType, typename Type>
   class Iterator {
     DNodeType* current_;
+    DList<Type>* dlist_;
 
    public:
-    explicit Iterator(DNodeType* DNode) : current_(DNode) {}
+    Iterator(const DNodeType* DNode, DList<Type>* dlist)
+        : current_(DNode), dlist_(dlist) {}
     ValueType& operator*() { return current_->data_; }
     ValueType* operator->() { return &(current_->data_); }
     Iterator<ValueType, DNodeType>& operator++() noexcept {
@@ -47,7 +50,11 @@ class DList {
       return temp;
     }
     Iterator<ValueType, DNodeType>& operator--() noexcept {
-      current_ = current_->prev_;
+      if (current_ == nullptr) {
+        current_ = dlist_->tail_;
+      } else {
+        current_ = current_->prev_;
+      }
       return *this;
     }
     Iterator<ValueType, DNodeType> operator--(int) noexcept {
@@ -70,7 +77,7 @@ class DList {
       return temp += step;
     }
     Iterator<ValueType, DNodeType>& operator+=(size_t step) {
-      for (size_t i = step; i > 0; --i) {
+      for (size_t i = 0; i < step; ++i) {
         current_ = current_->next_;
       }
       return *this;
@@ -86,23 +93,26 @@ class DList {
     }
   };
 
-  typedef Iterator<T, DNode<T>> iterator;
-  typedef Iterator<const T, const DNode<T>> const_iterator;
+  typedef Iterator<T, DNode<T>, T> iterator;
+  typedef Iterator<const T, const DNode<T>, T> const_iterator;
 
-  iterator begin() noexcept { return iterator(head_); }
-  iterator end() noexcept { return iterator(nullptr); }
-  const_iterator begin() const noexcept {
-    return const_iterator(head_);
-  }
-  const_iterator end() const noexcept {
-    return const_iterator(nullptr);
-  }
+  iterator begin() noexcept { return iterator(head_, this); }
+  iterator end() noexcept { return iterator(nullptr, this); }
+
+  const_iterator begin() const noexcept { return const_iterator(head_, this); }
+  const_iterator end() const noexcept { return const_iterator(nullptr, this); }
   const_iterator cbegin() const noexcept {
-    return const_iterator(head_);
+    return const_iterator(head_, this);
   }
   const_iterator cend() const noexcept {
-    return const_iterator(nullptr);
+    return const_iterator(nullptr, this);
   }
+
+  DList<T>& operator=(const DList<T>& other);
+  DList<T>& operator=(DList<T>&& other);
+
+  template <class U>
+  friend void swap(DList<U>& first, DList<U>& second) noexcept;
 };
 
 template <typename T>
@@ -128,10 +138,8 @@ DList<T>::DList(const DList& other) : size_(0), head_(nullptr), tail_(nullptr) {
 
 template <typename T>
 inline DList<T>::DList(DList&& other) noexcept
-    : size_(other.size_), head_(other.head_), tail_(other.tail_) {
-  other.head_ = nullptr;
-  other.tail_ = nullptr;
-  other.size_ = 0;
+    : size_(0), head_(nullptr), tail_(nullptr) {
+  swap(*this, other);
 }
 
 template <typename T>
@@ -184,6 +192,9 @@ template <typename T>
 DNode<T>* DList<T>::insert(DNode<T>* node, const T& val) {
   if (!node) {
     throw std::invalid_argument("DNode is nullptr!");
+  }
+  if (!(node->next_)) {
+    return push_back(val);
   }
   DNode<T>* new_node = new DNode<T>(val, node, node->next_);
   node->next_->prev_ = new_node;
@@ -259,4 +270,30 @@ DNode<T>* DList<T>::find(const T& val) const noexcept {
     cur = cur->next_;
   }
   return nullptr;
+}
+
+template <typename T>
+inline DList<T>& DList<T>::operator=(const DList<T>& other) {
+  if (this != &other) {
+    DList<T> temp(other);
+    swap(*this, temp);
+  }
+  return *this;
+}
+
+template <typename T>
+inline DList<T>& DList<T>::operator=(DList<T>&& other) {
+  if (this != &other) {
+    DList<T> temp(std::move(other));
+    swap(*this, temp);
+  }
+  return *this;
+}
+
+template <class U>
+inline void swap(DList<U>& first, DList<U>& second) noexcept {
+  using std::swap;
+  swap(first.head_, second.head_);
+  swap(first.tail_, second.tail_);
+  swap(first.size_, second.size_);
 }

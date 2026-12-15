@@ -1,6 +1,7 @@
 // Copyright 2026 Igor
 #pragma once
 #include <stdexcept>
+#include <utility>
 
 #include "Node.h"
 
@@ -13,8 +14,8 @@ class List {
  public:
   List() : size_(0), head_(nullptr), tail_(nullptr) {}
   ~List();
-  List(const List& other);
-  List(List&& other) noexcept;
+  List(const List<T>& other);
+  List(List<T>&& other) noexcept;
 
   Node<T>* push_front(const T& val) noexcept;
   Node<T>* push_back(const T& val) noexcept;
@@ -50,11 +51,11 @@ class List {
     }
     NodeType* get_node() noexcept { return current_; }
     bool operator!=(const Iterator<ValueType, NodeType>& other)
-        const noexcept {
+    const noexcept {
       return current_ != other.current_;
     }
     bool operator==(const Iterator<ValueType, NodeType>& other)
-        const noexcept {
+    const noexcept {
       return current_ == other.current_;
     }
   };
@@ -64,18 +65,16 @@ class List {
 
   iterator begin() noexcept { return iterator(head_); }
   iterator end() noexcept { return iterator(nullptr); }
-  const_iterator begin() const noexcept {
-    return const_iterator(head_);
-  }
-  const_iterator end() const noexcept {
-    return const_iterator(nullptr);
-  }
-  const_iterator cbegin() const noexcept {
-    return const_iterator(head_);
-  }
-  const_iterator cend() const noexcept {
-    return const_iterator(nullptr);
-  }
+  const_iterator begin() const noexcept { return const_iterator(head_); }
+  const_iterator end() const noexcept { return const_iterator(nullptr); }
+  const_iterator cbegin() const noexcept { return const_iterator(head_); }
+  const_iterator cend() const noexcept { return const_iterator(nullptr); }
+
+  List<T>& operator=(const List<T>& other);
+  List<T>& operator=(List<T>&& other);
+
+  template <class U>
+  friend void swap(List<U>& first, List<U>& second) noexcept;
 };
 
 template <typename T>
@@ -101,10 +100,8 @@ List<T>::List(const List& other) : size_(0), head_(nullptr), tail_(nullptr) {
 
 template <typename T>
 inline List<T>::List(List&& other) noexcept
-    : size_(other.size_), head_(other.head_), tail_(other.tail_) {
-  other.head_ = nullptr;
-  other.tail_ = nullptr;
-  other.size_ = 0;
+    : size_(0), head_(nullptr), tail_(nullptr) {
+  swap(*this, other);
 }
 
 template <typename T>
@@ -155,8 +152,12 @@ Node<T>* List<T>::insert(Node<T>* node, const T& val) {
   if (!node) {
     throw std::invalid_argument("Node is nullptr!");
   }
+  if (!(node->next_)) {
+    return push_back(val);
+  }
   Node<T>* new_node = new Node<T>(val, node->next_);
   node->next_ = new_node;
+
   ++size_;
   return new_node;
 }
@@ -226,4 +227,30 @@ Node<T>* List<T>::find(const T& val) const noexcept {
     cur = cur->next_;
   }
   return nullptr;
+}
+
+template <typename T>
+inline List<T>& List<T>::operator=(const List<T>& other) {
+  if (this != &other) {
+    List<T> temp(other);
+    swap(*this, temp);
+  }
+  return *this;
+}
+
+template <typename T>
+inline List<T>& List<T>::operator=(List<T>&& other) {
+  if (this != &other) {
+    List<T> temp(std::move(other));
+    swap(*this, temp);
+  }
+  return *this;
+}
+
+template <class U>
+inline void swap(List<U>& first, List<U>& second) noexcept {
+  using std::swap;
+  swap(first.head_, second.head_);
+  swap(first.tail_, second.tail_);
+  swap(first.size_, second.size_);
 }
