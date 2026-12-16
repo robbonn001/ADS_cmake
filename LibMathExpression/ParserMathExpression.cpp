@@ -2,6 +2,9 @@
 #include "ParserMathExpression.h"
 
 void ParserMathExpression::parse() {
+  if (expression_.empty()) {
+    throw std::invalid_argument("Empty expression");
+  }
   Lexem temp;
   bool timeToCheckStart = true;
   lexems_.push_back(Lexem("", LexemType::OPEN_BRACKET, 0));
@@ -49,6 +52,9 @@ size_t ParserMathExpression::parseDigit(size_t startIndex) {
   bool isAlreadyDot = false;
   size_t j = startIndex;
   for (; j < expression_.length(); ++j) {
+    if (expression_[j] == ' ') {
+      continue;
+    }
     if (isDigit(expression_[j])) {
       buff[buff_index++] = expression_[j];
     } else if (expression_[j] == '.') {
@@ -79,8 +85,11 @@ size_t ParserMathExpression::parseVarOrFunction(size_t startIndex) {
   size_t buff_index = 0;
   size_t j = startIndex;
   for (; j < expression_.length(); ++j) {
+    if (expression_[j] == ' ') {
+      continue;
+    }
     if (isOpenBracket(expression_[j])) {
-      buff[buff_index++] = expression_[j];
+      buff[buff_index++] = expression_[j++];
       break;
     }
     if (isLetter(expression_[j])) {

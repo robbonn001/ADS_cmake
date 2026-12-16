@@ -33,6 +33,7 @@ class MathExpression {
                      {'^', &myPow}}),
         parser_(std::move(expression), function_, operations_) {
     parser_.parse();
+
     if (checkCorrect(parser_.getLexems())) {
       createPolishRecord(parser_.getLexems());
     }
@@ -57,7 +58,7 @@ class MathExpression {
   double callFunction(const std::string& name, double arg) {
     for (size_t i = 0; i < function_.size(); ++i) {
       if (function_[i].first == name) {
-        return function_[i].second(arg);
+        return function_[i].second(arg, 0);
       }
     }
     throw std::invalid_argument("Неизвестная функция: " + name);
@@ -65,4 +66,14 @@ class MathExpression {
 
   bool checkCorrect(List<Lexem>& lexems);
   void createPolishRecord(const List<Lexem>& lexems);
+  void setVariable(const std::string& name, double value) {
+    for (size_t i = 0; i < variables_.size(); ++i) {
+      if (variables_[i].first == name) {
+        variables_[i].second = value;
+        return;
+      }
+    }
+    variables_.pushBack(std::make_pair(name, value));
+  }
+  void calculate();
 };
