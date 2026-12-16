@@ -17,8 +17,8 @@ class DList {
   DList(const DList& other);
   DList(DList&& other) noexcept;
 
-  DNode<T>* push_front(const T& val) noexcept;
-  DNode<T>* push_back(const T& val) noexcept;
+  DNode<T>* push_front(const T& val);
+  DNode<T>* push_back(const T& val);
   DNode<T>* insert(const T& val, size_t index);
   DNode<T>* insert(DNode<T>* DNode, const T& val);
 
@@ -139,7 +139,7 @@ inline DList<T>::DList(DList&& other) noexcept
 }
 
 template <typename T>
-DNode<T>* DList<T>::push_front(const T& val) noexcept {
+DNode<T>* DList<T>::push_front(const T& val) {
   DNode<T>* new_DNode = new DNode<T>(val, nullptr, head_);
   if (isEmpty()) {
     tail_ = new_DNode;
@@ -152,7 +152,7 @@ DNode<T>* DList<T>::push_front(const T& val) noexcept {
 }
 
 template <typename T>
-DNode<T>* DList<T>::push_back(const T& val) noexcept {
+DNode<T>* DList<T>::push_back(const T& val) {
   DNode<T>* new_DNode = new DNode<T>(val, tail_);
   if (isEmpty()) {
     head_ = new_DNode;
