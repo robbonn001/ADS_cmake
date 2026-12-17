@@ -20,6 +20,7 @@ add_subdirectory(LibQueue)
 add_subdirectory(LibDSU)
 add_subdirectory(LibList)
 add_subdirectory(LibDList)
+add_subdirectory(LibStackOnList)
 add_subdirectory(LibMathExpression)
 
 add_subdirectory(Algorithms)

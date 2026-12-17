@@ -9,14 +9,14 @@
 
 // Тест начального состояния
 TEST(StackTest, InitialState) {
-  StackOnMass<int> stack(5);
+  Stack<int> stack(5);
   EXPECT_TRUE(stack.isEmpty());
   EXPECT_FALSE(stack.isFull());
 }
 
 // Тест базовых операций push и pop
 TEST(StackTest, BasicOperations) {
-  StackOnMass<int> stack(5);
+  Stack<int> stack(5);
 
   stack.push(10);
   EXPECT_FALSE(stack.isEmpty());
@@ -35,7 +35,7 @@ TEST(StackTest, BasicOperations) {
 }
 
 TEST(StackTest, Push) {
-  StackOnMass<int> stack(3);
+  Stack<int> stack(3);
 
   EXPECT_TRUE(stack.isEmpty());
   stack.push(10);
@@ -50,7 +50,7 @@ TEST(StackTest, Push) {
 }
 
 TEST(StackTest, Pop) {
-  StackOnMass<int> stack(3);
+  Stack<int> stack(3);
 
   stack.push(10);
   stack.push(20);
@@ -67,7 +67,7 @@ TEST(StackTest, Pop) {
 
 // Тест работы до заполнения
 TEST(StackTest, FullStack) {
-  StackOnMass<int> stack(3);
+  Stack<int> stack(3);
 
   stack.push(1);
   stack.push(2);
@@ -80,7 +80,7 @@ TEST(StackTest, FullStack) {
 
 // Тест исключения при переполнении
 TEST(StackTest, PushOnFullStack) {
-  StackOnMass<int> stack(2);
+  Stack<int> stack(2);
 
   stack.push(1);
   stack.push(2);
@@ -91,7 +91,7 @@ TEST(StackTest, PushOnFullStack) {
 
 // Тест исключения при чтении из пустого стека
 TEST(StackTest, PopOnEmptyStack) {
-  StackOnMass<int> stack(2);
+  Stack<int> stack(2);
 
   EXPECT_TRUE(stack.isEmpty());
   EXPECT_THROW(stack.pop(), std::logic_error);
@@ -100,12 +100,12 @@ TEST(StackTest, PopOnEmptyStack) {
 
 // Тест конструктора копирования
 TEST(StackTest, CopyConstructor) {
-  StackOnMass<int> stack1(5);
+  Stack<int> stack1(5);
   stack1.push(10);
   stack1.push(20);
   stack1.push(30);
 
-  StackOnMass<int> stack2(stack1);
+  Stack<int> stack2(stack1);
 
   EXPECT_EQ(stack2.top(), 30);
   EXPECT_EQ(stack2.pop(), 30);
@@ -117,11 +117,11 @@ TEST(StackTest, CopyConstructor) {
 
 // Тест move-конструктора
 TEST(StackTest, MoveConstructor) {
-  StackOnMass<int> stack1(5);
+  Stack<int> stack1(5);
   stack1.push(10);
   stack1.push(20);
 
-  StackOnMass<int> stack2(std::move(stack1));
+  Stack<int> stack2(std::move(stack1));
 
   EXPECT_EQ(stack2.top(), 20);
   EXPECT_EQ(stack2.pop(), 20);
@@ -130,7 +130,7 @@ TEST(StackTest, MoveConstructor) {
 
 // Тест с типом std::string
 TEST(StackTest, StringType) {
-  StackOnMass<std::string> stack(3);
+  Stack<std::string> stack(3);
 
   stack.push("hello");
   stack.push("world");
@@ -142,7 +142,7 @@ TEST(StackTest, StringType) {
 
 // Тест с типом double
 TEST(StackTest, DoubleType) {
-  StackOnMass<double> stack(3);
+  Stack<double> stack(3);
 
   stack.push(3.14);
   stack.push(2.71);
@@ -154,7 +154,7 @@ TEST(StackTest, DoubleType) {
 
 // Тест последовательности операций
 TEST(StackTest, MixedOperations) {
-  StackOnMass<int> stack(5);
+  Stack<int> stack(5);
 
   stack.push(1);
   stack.push(2);

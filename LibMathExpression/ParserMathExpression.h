@@ -23,7 +23,7 @@ class ParserMathExpression {
       : expression_(std::move(expression)),
         functions_(functions),
         operations_(operations) {}
-  void parse();
+  void parse(Vector<std::pair<std::string, double>>& variables);
   std::string& getExpression() { return expression_; }
   List<Lexem>& getLexems() { return lexems_; }
 
@@ -38,6 +38,6 @@ class ParserMathExpression {
   bool isFunction(const std::string& str);
 
   size_t parseDigit(size_t startIndex);
-  size_t parseVarOrFunction(size_t startIndex);
+  size_t parseVarOrFunction(size_t startIndex, Vector<std::pair<std::string, double>>& variables);
   void parseOperation(size_t index);
 };

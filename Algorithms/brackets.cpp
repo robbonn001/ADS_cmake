@@ -3,7 +3,7 @@
 #include "../Algorithms/brackets.h"
 
 bool checkBreackets(std::string expression) {
-    StackOnMass<char> stack(expression.size());
+    Stack<char> stack(expression.size());
     for (char symbol : expression) {
         if (symbol =='(' || symbol == '[' || symbol == '{') {
             stack.push(symbol);
