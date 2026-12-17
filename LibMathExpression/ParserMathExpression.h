@@ -38,6 +38,7 @@ class ParserMathExpression {
   bool isFunction(const std::string& str);
 
   size_t parseDigit(size_t startIndex);
-  size_t parseVarOrFunction(size_t startIndex, Vector<std::pair<std::string, double>>& variables);
+  size_t parseVarOrFunction(size_t startIndex,
+                            Vector<std::pair<std::string, double>>& variables);
   void parseOperation(size_t index);
 };
