@@ -54,12 +54,23 @@ TEST(MathExpression, Test8) {
   MathExpression expr1("x + y * 2");
   expr1.setVariableValue("x", 3);
   expr1.setVariableValue("y", 4);
+  EXPECT_EQ(expr1.calculate(), 11.0);
   MathExpression expr2("a + b - c");
+  expr2.setVariableValue("a", 10);
+  expr2.setVariableValue("b", 5);
+  expr2.setVariableValue("c", 3);
+  EXPECT_EQ(expr2.calculate(), 12.0);
 }
 
-TEST(MathExpression, Test9) { MathExpression expr("sin(cos(tg(0.5)))"); }
+TEST(MathExpression, Test9) {
+  MathExpression expr("sin(cos(tg(0.5)))");
+  EXPECT_NEAR(expr.calculate(), 0.75421075603261245, MathExpression::EPS);
+}
 
-TEST(MathExpression, Test10) { MathExpression expr("abs(-10) + lg(100)"); }
+TEST(MathExpression, Test10) {
+  MathExpression expr("abs(-10) + lg(100)");
+  EXPECT_NEAR(expr.calculate(), 12.0, MathExpression::EPS);
+}
 
 TEST(MathExpression, Test11) {
   EXPECT_THROW(MathExpression expr1(""), std::invalid_argument);

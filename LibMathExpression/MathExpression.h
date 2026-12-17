@@ -11,9 +11,6 @@
 #include "ParserMathExpression.h"
 
 class MathExpression {
-  static constexpr double PI = 3.14159265358979323846;
-  static constexpr double TWO_PI = 2.0 * PI;
-  static constexpr double EPS = 1e-9;
   using ExecutionType = double (*)(double, double);
   List<Lexem> polish_record_;
   Vector<std::pair<std::string, double>> variables_;
@@ -23,6 +20,9 @@ class MathExpression {
   double result_;
 
  public:
+  static constexpr double PI = 3.14159265358979323846;
+  static constexpr double TWO_PI = 2.0 * PI;
+  static constexpr double EPS = 1e-15;
   explicit MathExpression(std::string expression)
       : functions_({{"sin(", &mySin},
                     {"cos(", &myCos},
@@ -72,4 +72,7 @@ class MathExpression {
 
   double calculate();
   double getResult() { return result_; }
+  const Vector<std::pair<std::string, double>>& getVariables() const {
+    return variables_;
+  }
 };

@@ -1,7 +1,11 @@
 // Copyright 2026 Igor
 #include "ParserMathExpression.h"
 
-void ParserMathExpression::parse(Vector<std::pair<std::string, double>>& variables) {
+#include <string>
+#include <utility>
+
+void ParserMathExpression::parse(
+    Vector<std::pair<std::string, double>>& variables) {
   if (expression_.empty()) {
     throw std::invalid_argument("Empty expression");
   }
@@ -29,7 +33,8 @@ void ParserMathExpression::parse(Vector<std::pair<std::string, double>>& variabl
           " at index " + std::to_string(i));
     }
   }
-  lexems_.push_back(Lexem("", LexemType::CLOSE_BRACKET, expression_.length()-1));
+  lexems_.push_back(
+      Lexem("", LexemType::CLOSE_BRACKET, expression_.length() - 1));
 }
 
 bool ParserMathExpression::isOperation(char c) {
@@ -81,7 +86,8 @@ size_t ParserMathExpression::parseDigit(size_t startIndex) {
   return j - 1;
 }
 
-size_t ParserMathExpression::parseVarOrFunction(size_t startIndex, Vector<std::pair<std::string, double>>& variables) {
+size_t ParserMathExpression::parseVarOrFunction(
+    size_t startIndex, Vector<std::pair<std::string, double>>& variables) {
   char buff[50];
   size_t buff_index = 0;
   size_t j = startIndex;
@@ -100,8 +106,8 @@ size_t ParserMathExpression::parseVarOrFunction(size_t startIndex, Vector<std::p
     }
   }
   if (buff_index == 1) {
-    variables.pushBack(std::make_pair(std::string(1, buff[0]), 0));
-    lexems_.push_back(Lexem(std::string(1, buff[0]), LexemType::VAR, startIndex));
+    lexems_.push_back(
+        Lexem(std::string(1, buff[0]), LexemType::VAR, startIndex));
   } else {
     buff[buff_index] = '\0';
     std::string temp(buff);

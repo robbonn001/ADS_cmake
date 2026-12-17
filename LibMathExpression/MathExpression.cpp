@@ -1,10 +1,13 @@
 // Copyright 2026 Igor
 #include "MathExpression.h"
 
+#include <string>
+#include <utility>
+
 double MathExpression::myAbs(double x, double e) { return x < 0.0 ? -x : x; }
 
 double MathExpression::reduceAngle(double x) {
-  long long k = static_cast<long long>(x / TWO_PI);
+  int64_t k = static_cast<int64_t>(x / TWO_PI);
   return x - k * TWO_PI;
 }
 
@@ -111,11 +114,11 @@ double MathExpression::myPow(double x, double y) {
 
   // Проверяем, является ли показатель степени целым числом (важно для x < 0,
   // например (-2)^3)
-  long long intY = static_cast<long long>(y);
+  int64_t intY = static_cast<int64_t>(y);
   if (myAbs(y - intY, EPS) < EPS) {
     double res = 1.0;
     double base = x;
-    long long exp = intY < 0 ? -intY : intY;
+    int64_t exp = intY < 0 ? -intY : intY;
     // Быстрое возведение в целую степень
     while (exp > 0) {
       if (exp % 2 == 1) {
@@ -140,7 +143,7 @@ double MathExpression::executeFunction(const std::string& name, double x) {
       return functions_[i].second(x, EPS);
     }
   }
-  throw std::invalid_argument("Неизвестная функция: " + name);
+  throw std::invalid_argument("Unknown function: " + name);
 }
 
 double MathExpression::executeOperation(char name, double x, double y) {
@@ -149,7 +152,7 @@ double MathExpression::executeOperation(char name, double x, double y) {
       return operations_[i].second(x, y);
     }
   }
-  throw std::invalid_argument("Неизвестная операция: " + std::string(1, name));
+  throw std::invalid_argument("Unknown operation: " + std::string(1, name));
 }
 
 bool MathExpression::checkCorrect(List<Lexem>& lexems) {
@@ -209,6 +212,9 @@ void MathExpression::createPolishRecord(const List<Lexem>& lexems) {
   StackOnList<Lexem> stack(lexems.size());
   for (auto& lexem : lexems) {
     if (lexem.type_ == LexemType::CONST || lexem.type_ == LexemType::VAR) {
+      if (lexem.type_ == LexemType::VAR) {
+        setVariableValue(lexem.str_, 0);
+      }
       polish_record_.push_back(lexem);
     } else if (lexem.type_ == LexemType::FUNCTION ||
                lexem.type_ == LexemType::OPEN_BRACKET) {
@@ -260,18 +266,18 @@ double MathExpression::calculate() {
     } else if (lexem.type_ == LexemType::OPERATION) {
       auto right = stack.pop();
       auto left = stack.pop();
+      if (right.type_ == LexemType::VAR) {
+        right.var_ = getVariableValue(right.str_);
+      }
+      if (left.type_ == LexemType::VAR) {
+        left.var_ = getVariableValue(left.str_);
+      }
       if (lexem.str_ == "/" && right.var_ == 0) {
         throw std::invalid_argument("Division by zero");
       }
       if (lexem.str_ == "^" && left.var_ == 0 && right.var_ <= 0) {
         throw std::invalid_argument(
             "Invalid operation: zero to the power of zero or negative");
-      }
-      if (right.type_ == LexemType::VAR) {
-        right.var_ = getVariableValue(right.str_);
-      }
-      if (left.type_ == LexemType::VAR) {
-        left.var_ = getVariableValue(left.str_);
       }
       double result = executeOperation(lexem.str_[0], left.var_, right.var_);
       stack.push(Lexem(std::to_string(result), LexemType::CONST, 0, 0, result));

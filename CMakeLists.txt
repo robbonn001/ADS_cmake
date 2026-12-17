@@ -26,6 +26,7 @@ add_subdirectory(LibMathExpression)
 add_subdirectory(Algorithms)
 
 add_subdirectory(DS_APP)                # подключаем дополнительный CMakeLists.txt из подкаталога с именем DS_APP
+add_subdirectory(CalculateMathExpressionApp)
 
 option(BTEST "build test?" ON)        # указываем подключаем ли google-тесты (ON или YES) или нет (OFF или NO)
 

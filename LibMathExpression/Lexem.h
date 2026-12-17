@@ -1,8 +1,8 @@
 // Copyright 2026 Igor
 #pragma once
 #include <stdexcept>
-#include <utility>
 #include <string>
+#include <utility>
 
 enum class LexemType {
   UNKNOWN,
@@ -22,7 +22,13 @@ struct Lexem {
   double var_;
   size_t index_;
 
-  Lexem() : str_(""), type_(LexemType::UNKNOWN), priority_(0), var_(0), index_(0) {}
-  Lexem(std::string str, LexemType type, size_t index, int priority = 0, double var = 0)
-      : str_(std::move(str)), type_(type), priority_(priority), var_(var), index_(index) {}
+  Lexem()
+      : str_(""), type_(LexemType::UNKNOWN), priority_(0), var_(0), index_(0) {}
+  Lexem(std::string str, LexemType type, size_t index, int priority = 0,
+        double var = 0)
+      : str_(std::move(str)),
+        type_(type),
+        priority_(priority),
+        var_(var),
+        index_(index) {}
 };
